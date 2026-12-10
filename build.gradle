@@ -6,6 +6,7 @@ plugins {
 }
 
 repositories {
+	mavenLocal()
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -32,10 +33,10 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// The portal-plane library this mod is a consumer of. Substituted by the sibling
-	// build named in settings.gradle.
-	implementation "codx:planeshift:1.0.0"
-	clientImplementation("codx:planeshift:1.0.0") {
+	// The portal-plane library this mod is a consumer of. Substituted by the local
+	// build named in settings.gradle when present, or resolved from mavenLocal().
+	implementation "codx:planeshift:${project.planeshift_version}"
+	clientImplementation("codx:planeshift:${project.planeshift_version}") {
 		// The library's client-only half — the plane appearance registry, above all. Asking
 		// for the jar rather than the classes folder is the whole trick: Gradle prefers a
 		// sibling build's compiled-classes directory when it can, and for a project that

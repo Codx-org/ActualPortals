@@ -9,9 +9,12 @@ pluginManagement {
 	}
 }
 
-// Planeshift is built from the sibling directory rather than a published jar,
-// so a change there is picked up here without publishing anything.
-includeBuild '..'
+// Planeshift is built from a local checkout when present, otherwise resolved from mavenLocal().
+if (file('../settings.gradle').exists()) {
+	includeBuild '..'
+} else if (file('../planeshift/settings.gradle').exists()) {
+	includeBuild '../planeshift'
+}
 
 // Should match your modid
 rootProject.name = 'actual-portals'
